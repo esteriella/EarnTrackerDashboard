@@ -19,6 +19,7 @@ obj/
 TestResults/
 
 # Local environment files and secrets
+/src/EarnTrackerApi/appsettings.json
 .env
 .env.*
 !.env.example
