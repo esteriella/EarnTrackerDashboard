@@ -384,11 +384,18 @@ Jwt__Audience=EarnTrackerWeb
 HashHelper__SecretKey=<different random secret of at least 32 bytes>
 PayPal__ClientId=<sandbox client ID>
 PayPal__ClientSecret=<sandbox client secret>
+PayPal__BaseUrl=https://api-m.sandbox.paypal.com/
 PayStack__ClientSecret=<Paystack test secret>
-AllowedOrigins__0=https://YOUR-FRONTEND.onrender.com
+PayStack__BaseUrl=https://api.paystack.co/
+AllowedOrigins__0=https://earn-tracker-chi.vercel.app
 ```
 
 Render supplies `PORT`; the API automatically binds to `http://0.0.0.0:$PORT`. On deployment, startup applies pending EF migrations to the Render database before accepting requests.
+
+See [the complete startup configuration audit](docs/RENDER-STARTUP-CONFIGURATION.md)
+for required settings, validation limits, and the predeployment checklist. Tracked
+appsettings files do not supply production defaults. Keep the existing production
+password pepper and signing key; do not generate replacements during this repair.
 
 Use Render's internal database URL for the Render-hosted API. The external URL is intended for clients outside Render and normally requires SSL.
 
@@ -425,8 +432,7 @@ Confirm that the capture is `COMPLETED`, was captured or checked while signed in
 ## Current limitations
 
 - Paystack verification does not yet persist earnings.
-- Crypto has an HTTP client but no public dashboard workflow.
-- No automated backend test project exists yet; CI will run one when added.
+- Backend tests cover connection-string parsing and startup configuration; end-to-end provider and database workflows still need validation.
 - Scalar is Development-only.
 - The browser session is stored in local storage; production should evaluate secure cookies and a stricter refresh strategy.
 - Production still needs provider webhooks, webhook signature validation, rate limiting, managed secrets, deployment observability, and reconciliation.

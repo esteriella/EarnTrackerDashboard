@@ -18,7 +18,7 @@ public static class ApplicationStartup
                 document.Info.Title = "Freelancer Earnings Tracker API";
                 document.Info.Description =
                     "API for authentication, earnings, financial goals, " +
-                    "PayPal, Paystack, and cryptocurrency integrations.";
+                    "PayPal and Paystack integrations.";
 
                 document.Components ??= new OpenApiComponents();
                 document.Components.SecuritySchemes ??=

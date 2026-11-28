@@ -9,7 +9,6 @@ public static class HttpClientDI
     public const string PayPalClient = "PayPal";
     public const string PayPalAccountsClient = "PayPalAccounts";
     public const string PayStackClient = "PayStack";
-    public const string CryptoClient = "Crypto";
 
     public static void AddExternalHttpClients(this WebApplicationBuilder builder)
     {
@@ -26,11 +25,6 @@ public static class HttpClientDI
         builder.Services.AddHttpClient<IPayPalService, PayPalService>(client =>
             ConfigureClient(client, payPalBaseAddress))
             .AddHttpMessageHandler<PayPalAuthenticationHandler>();
-
-        AddClient(
-            builder,
-            CryptoClient,
-            "ExternalServices:Crypto");
 
         var payStackBaseAddress = GetRequiredUri(builder, "PayStack:BaseUrl");
         builder.Services.AddTransient<PayStackAuthenticationHandler>();
@@ -59,17 +53,6 @@ public static class HttpClientDI
                 $"https://{sandboxHost}/. The configured PayPal:BaseUrl " +
                 $"points to '{baseAddress.Host}'.");
         }
-    }
-
-    private static void AddClient(
-        WebApplicationBuilder builder,
-        string clientName,
-        string configurationKey)
-    {
-        var baseAddress = GetRequiredUri(builder, configurationKey);
-
-        builder.Services.AddHttpClient(clientName, client =>
-            ConfigureClient(client, baseAddress));
     }
 
     private static Uri GetRequiredUri(
