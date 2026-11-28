@@ -6,10 +6,12 @@ on:
       - main
     paths:
       - "src/EarnTrackerApi/**"
+      - "src/EarnTrackerApi.Tests/**"
       - ".github/workflows/backend-ci.yml"
   pull_request:
     paths:
       - "src/EarnTrackerApi/**"
+      - "src/EarnTrackerApi.Tests/**"
       - ".github/workflows/backend-ci.yml"
   workflow_dispatch:
 

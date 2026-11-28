@@ -116,17 +116,16 @@ psql --version
 
 ## PostgreSQL setup
 
-Create a database named exactly `EarnTracker`. The default local connection string is:
+Use your existing local PostgreSQL database (for example, `earntrackerdb`). Connection
+strings and JWT signing keys are intentionally absent from the tracked appsettings
+files. Configure local credentials with User Secrets; Render uses its own environment
+variables. Do not create or reset an existing database as part of this configuration.
 
-```text
-Host=localhost;Port=5432;Database=EarnTracker;Username=postgres;Password=postgres
-```
-
-Override it without committing a password:
+Set the connection string without committing a password:
 
 ```powershell
 cd src\EarnTrackerApi
-dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=EarnTracker;Username=YOUR_USER;Password=YOUR_PASSWORD"
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=YOUR_EXISTING_DATABASE;Username=YOUR_USER;Password=YOUR_PASSWORD"
 ```
 
 ## Backend secrets
